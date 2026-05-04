@@ -1,4 +1,4 @@
-# 🥗 SaveBite — Food Waste Donation Platform
+# 🥗 SaveBite — Waste Food Donation Platform
 
 > **Connecting food donors with those in need — reducing waste, one meal at a time.**
 
