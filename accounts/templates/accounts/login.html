@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - SaveBite{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 col-sm-8">
+    <div class="sb-auth-card">
+      <div class="text-center mb-4">
+        <div class="sb-auth-logo">🥗</div>
+        <h3 class="mb-0">Welcome Back</h3>
+        <p class="text-muted small">Login to continue to SaveBite</p>
+      </div>
+      <form method="post" class="sb-form">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold" for="{{ field.id_for_label }}">
+            {{ field.label }}
+            <span class="text-danger ms-1" title="Required">*</span>
+          </label>
+          {% if field.field.widget.input_type == 'password' %}
+          <div class="sb-password-wrapper">
+            {{ field }}
+            <button class="sb-password-toggle" type="button" onclick="togglePassword('{{ field.id_for_label }}')" tabindex="-1">
+              <i class="bi bi-eye-fill" id="icon-{{ field.id_for_label }}"></i>
+            </button>
+          </div>
+          {% else %}
+          {{ field }}
+          {% endif %}
+          {% if field.errors %}
+            <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn sb-btn-green btn-lg"><i class="bi bi-box-arrow-in-right me-2"></i>Login</button>
+        </div>
+      </form>
+      <hr class="my-3">
+      <p class="text-center small text-muted mb-0">Don't have an account? <a href="{% url 'register' %}" class="fw-semibold text-success">Register here</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePassword(fieldId) {
+  const input = document.getElementById(fieldId);
+  const icon = document.getElementById('icon-' + fieldId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.className = 'bi bi-eye-slash-fill';
+  } else {
+    input.type = 'password';
+    icon.className = 'bi bi-eye-fill';
+  }
+}
+</script>
+{% endblock %}

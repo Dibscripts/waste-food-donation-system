@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ donation.food_name }} - SaveBite{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="sb-detail-card overflow-hidden">
+      {% if donation.image %}
+        <div style="height: 300px; width: 100%; object-fit: cover; background: url('{{ donation.image.url }}') center/cover no-repeat; border-bottom: 2px solid #e2e8f0; margin: -2rem -2rem 2rem -2rem; width: calc(100% + 4rem);"></div>
+      {% endif %}
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <h3 class="sb-page-title mb-0">{{ donation.food_name }}</h3>
+        <span class="sb-status-badge badge-{{ donation.status }} fs-6 px-3 py-2">{{ donation.status|capfirst }}</span>
+      </div>
+      <ul class="sb-detail-list list-unstyled">
+        <li><i class="bi bi-tag-fill text-success"></i><span><strong>Category:</strong> {{ donation.category.name|default:"N/A" }}</span></li>
+        <li><i class="bi bi-box2-fill text-success"></i><span><strong>Quantity:</strong> {{ donation.quantity }} kg</span></li>
+        <li><i class="bi bi-person-circle text-primary"></i><span><strong>Donor:</strong> {{ donation.donor.username }}</span></li>
+        {% if user.role in 'ngo individual' and donation.status != 'pending' %}
+        <li><i class="bi bi-telephone-fill text-success"></i><span><strong>Donor Phone:</strong> {{ donation.donor.phone|default:"Not provided" }}</span></li>
+        {% endif %}
+        {% if user == donation.donor and donation.status != 'pending' %}
+          {% if approved_request %}
+          <li><i class="bi bi-telephone-fill text-info"></i><span><strong>Requester Phone:</strong> {{ approved_request.requester.phone|default:"Not provided" }}</span></li>
+          {% endif %}
+        {% endif %}
+        <li><i class="bi bi-calendar-check text-info"></i><span><strong>Prepared:</strong> {{ donation.prepared_at|date:"N j, Y, g:i a" }}</span></li>
+        <li><i class="bi bi-clock-history text-warning"></i><span><strong>Expires:</strong> {{ donation.expiry_time|date:"N j, Y, g:i a" }}</span></li>
+        <li><i class="bi bi-geo-alt-fill text-danger"></i><span><strong>Pickup:</strong> {{ donation.pickup_address }}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    {% if user == donation.donor %}
+    <div class="sb-section-card">
+      <h5 class="sb-section-card-title"><i class="bi bi-inbox-fill me-2"></i>Requests ({{ donation.requests.count }})</h5>
+      {% if requests %}
+        {% for req in requests %}
+        <div class="sb-request-item mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <strong><i class="bi bi-person-fill me-1"></i>{{ req.requester.username }}</strong>
+            <span class="sb-status-badge badge-{{ req.status }}">{{ req.status|capfirst }}</span>
+          </div>
+          <p class="text-muted small mb-2">{{ req.message }}</p>
+          {% if req.status == 'pending' and donation.status == 'pending' %}
+          <form method="post" action="{% url 'approve_request' req.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm sb-btn-green w-100"><i class="bi bi-check-circle-fill me-1"></i>Approve this Request</button>
+          </form>
+          {% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="sb-empty-state py-3">
+          <div class="sb-empty-icon" style="font-size:2rem;"><i class="bi bi-inbox"></i></div>
+          <p class="text-muted small">No requests yet for this donation.</p>
+        </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if user.role in 'ngo individual' and donation.status == 'pending' %}
+    <div class="sb-form-card">
+      <div class="sb-form-card-header">
+        <div class="sb-form-card-icon" style="font-size:1.2rem;"><i class="bi bi-send-fill"></i></div>
+        <div>
+          <h5 class="mb-0">Request This Donation</h5>
+          <p class="text-muted small mb-0">Tell the donor why you need it.</p>
+        </div>
+      </div>
+      <hr class="my-3">
+      <form method="post" action="{% url 'request_donation' donation.pk %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Your Message</label>
+          <textarea name="message" rows="4" class="form-control" placeholder="Explain your need..." required></textarea>
+        </div>
+        <button type="submit" class="btn sb-btn-green w-100"><i class="bi bi-hand-index-fill me-1"></i>Submit Request</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

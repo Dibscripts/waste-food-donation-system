@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Browse Donations - SaveBite{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="sb-page-title mb-0"><i class="bi bi-search me-2 text-success"></i>Browse Donations</h2>
+    <p class="text-muted small mt-1">Find available food donations near you</p>
+  </div>
+  {% if user.role == 'donor' %}
+  <a href="{% url 'donate' %}" class="btn sb-btn-green"><i class="bi bi-plus-circle me-1"></i>Add Donation</a>
+  {% endif %}
+</div>
+
+<!-- Filter Bar -->
+<form method="get" class="sb-filter-bar mb-4">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label small fw-semibold">Category</label>
+      <select name="category" class="form-select form-select-sm">
+        <option value="">All Categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.pk }}" {% if request.GET.category == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small fw-semibold">Min Quantity (kg)</label>
+      <input type="number" name="min_qty" class="form-control form-control-sm" placeholder="e.g. 5" value="{{ request.GET.min_qty }}" min="0">
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn sb-btn-green w-100"><i class="bi bi-funnel me-1"></i>Filter</button>
+    </div>
+    <div class="col-md-2">
+      <a href="{% url 'browse_donations' %}" class="btn btn-outline-secondary w-100">Reset</a>
+    </div>
+  </div>
+</form>
+
+{% if donations %}
+<p class="text-muted small mb-3"><i class="bi bi-info-circle me-1"></i>{{ donations|length }} donation(s) available — sorted by expiry (soonest first)</p>
+<div class="row g-4">
+  {% for donation in donations %}
+  <div class="col-lg-4 col-md-6">
+    <div class="sb-donation-card h-100">
+      <div class="sb-donation-card-header" {% if donation.image %}style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('{{ donation.image.url }}') center/cover; padding: 2rem 1.5rem;"{% endif %}>
+        <span class="sb-category-chip"><i class="bi bi-tag-fill me-1"></i>{{ donation.category.name|default:"Uncategorised" }}</span>
+        <span class="sb-status-badge badge-{{ donation.status }}" data-expiry="{{ donation.expiry_time|date:'c' }}">{{ donation.status|capfirst }}</span>
+      </div>
+      <h5 class="sb-donation-title">{{ donation.food_name }}</h5>
+      <ul class="sb-donation-meta list-unstyled">
+        <li><i class="bi bi-box2-fill text-success me-2"></i><strong>{{ donation.quantity }} kg</strong></li>
+        <li><i class="bi bi-person-fill text-muted me-2"></i>{{ donation.donor.username }}</li>
+        <li><i class="bi bi-geo-alt-fill text-danger me-2"></i>{{ donation.pickup_address|truncatechars:40 }}</li>
+        <li><i class="bi bi-clock-fill text-warning me-2"></i>Expires {{ donation.expiry_time|date:"N j, g:i a" }}</li>
+      </ul>
+      <div class="mt-auto pt-2">
+        <a href="{% url 'donation_detail' donation.pk %}" class="btn sb-btn-green w-100">
+          {% if user.role == 'recipient' %}<i class="bi bi-hand-index-fill me-1"></i>Request This{% else %}<i class="bi bi-eye-fill me-1"></i>View Details{% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="sb-empty-state">
+  <div class="sb-empty-icon"><i class="bi bi-basket2"></i></div>
+  <h4>No donations available right now</h4>
+  <p class="text-muted">Check back soon, or be the first to donate!</p>
+  {% if user.role == 'donor' %}
+  <a href="{% url 'donate' %}" class="btn sb-btn-green mt-2"><i class="bi bi-plus-circle me-1"></i>Donate Now</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

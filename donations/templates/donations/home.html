@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - SaveBite{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="sb-hero mb-5">
+  <div class="sb-hero-content text-center">
+    <span class="sb-hero-badge mb-3"><i class="bi bi-patch-check-fill me-1"></i> Trusted Food Sharing Platform</span>
+    <h1 class="sb-hero-title">🌱 Turn Surplus Food<br>Into Hope</h1>
+    <p class="sb-hero-sub">SaveBite connects food donors with NGOs and individuals in need — reducing waste, one meal at a time.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+      {% if user.is_authenticated %}
+        {% if user.role == 'donor' %}
+        <a href="{% url 'donate' %}" class="btn sb-btn-hero-primary"><i class="bi bi-plus-circle me-2"></i>Donate Food Now</a>
+        {% endif %}
+        <a href="{% url 'browse_donations' %}" class="btn sb-btn-hero-secondary"><i class="bi bi-search me-2"></i>Browse Donations</a>
+      {% else %}
+        <a href="{% url 'register' %}" class="btn sb-btn-hero-primary"><i class="bi bi-rocket-takeoff me-2"></i>Get Started Free</a>
+        <a href="{% url 'login' %}" class="btn sb-btn-hero-secondary"><i class="bi bi-box-arrow-in-right me-2"></i>Login</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="mb-5">
+  <div class="row g-4 justify-content-center">
+    <div class="col-md-4 col-sm-6">
+      <div class="sb-stat-card">
+        <div class="sb-stat-icon" style="background:rgba(45,106,79,0.12); color:#2d6a4f;">
+          <i class="bi bi-box-seam-fill"></i>
+        </div>
+        <div class="sb-stat-num">{{ total_donations }}</div>
+        <div class="sb-stat-label">Total Donations</div>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+      <div class="sb-stat-card">
+        <div class="sb-stat-icon" style="background:rgba(245,158,11,0.12); color:#d97706;">
+          <i class="bi bi-basket2-fill"></i>
+        </div>
+        <div class="sb-stat-num">{{ food_saved }} <span style="font-size:1.2rem;">kg</span></div>
+        <div class="sb-stat-label">Food Saved from Waste</div>
+      </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+      <div class="sb-stat-card">
+        <div class="sb-stat-icon" style="background:rgba(59,130,246,0.12); color:#2563eb;">
+          <i class="bi bi-building-fill-check"></i>
+        </div>
+        <div class="sb-stat-num">{{ active_ngos }}</div>
+        <div class="sb-stat-label">Active NGO Partners</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="sb-how-section mb-5">
+  <h2 class="sb-section-title text-center mb-4">How SaveBite Works</h2>
+  <div class="row g-4 text-center align-items-stretch">
+    <div class="col-md-4">
+      <div class="sb-how-card">
+        <div class="sb-how-num">01</div>
+        <div class="sb-how-icon"><i class="bi bi-person-plus-fill"></i></div>
+        <h5>Register & Choose Role</h5>
+        <p>Sign up as a donor or recipient in seconds.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="sb-how-card">
+        <div class="sb-how-num">02</div>
+        <div class="sb-how-icon"><i class="bi bi-upload"></i></div>
+        <h5>List or Find Donations</h5>
+        <p>Donors post available food; recipients browse and request.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="sb-how-card">
+        <div class="sb-how-num">03</div>
+        <div class="sb-how-icon"><i class="bi bi-bag-heart-fill"></i></div>
+        <h5>Collect & Save</h5>
+        <p>Approved recipients collect food — zero waste, full bellies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

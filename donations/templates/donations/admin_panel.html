@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Panel - SaveBite{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="sb-page-title mb-0"><i class="bi bi-shield-lock-fill me-2 text-success"></i>Admin Dashboard</h2>
+    <p class="text-muted small mt-1">Welcome, <strong>{{ user.username }}</strong>
+      {% if user.is_superuser %}<span class="badge bg-danger ms-1">Superuser</span>{% endif %}
+    </p>
+  </div>
+  <a href="/admin/" class="btn sb-btn-green"><i class="bi bi-gear-fill me-1"></i>Django Admin</a>
+</div>
+
+<!-- Stat Cards Row 1 -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-sm-6">
+    <div class="sb-admin-stat" style="background:linear-gradient(135deg,#2d6a4f,#40916c);">
+      <i class="bi bi-box-seam-fill sb-admin-stat-icon"></i>
+      <h3>{{ total_donations }}</h3><p>Total Donations</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="sb-admin-stat" style="background:linear-gradient(135deg,#d97706,#f59e0b);">
+      <i class="bi bi-basket2-fill sb-admin-stat-icon"></i>
+      <h3>{{ food_saved }} kg</h3><p>Food Collected</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="sb-admin-stat" style="background:linear-gradient(135deg,#2563eb,#3b82f6);">
+      <i class="bi bi-people-fill sb-admin-stat-icon"></i>
+      <h3>{{ total_users }}</h3><p>Total Users</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-sm-6">
+    <div class="sb-admin-stat" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);">
+      <i class="bi bi-building-fill-check sb-admin-stat-icon"></i>
+      <h3>{{ active_ngos }}</h3><p>Active NGOs</p>
+    </div>
+  </div>
+</div>
+
+<!-- Stat Cards Row 2 -->
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="sb-mini-stat" style="border-left:4px solid #2d6a4f;">
+      <p class="sb-mini-label"><i class="bi bi-person-heart me-1"></i>Donors</p>
+      <h4 class="sb-mini-value">{{ total_donors }}</h4>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="sb-mini-stat" style="border-left:4px solid #3b82f6;">
+      <p class="sb-mini-label"><i class="bi bi-person-check me-1"></i>Recipients</p>
+      <h4 class="sb-mini-value">{{ total_recipients }}</h4>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="sb-mini-stat" style="border-left:4px solid #7c3aed;">
+      <p class="sb-mini-label"><i class="bi bi-truck me-1"></i>Volunteers</p>
+      <h4 class="sb-mini-value">{{ total_volunteers }}</h4>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="sb-mini-stat" style="border-left:4px solid #f59e0b;">
+      <p class="sb-mini-label"><i class="bi bi-hourglass-split me-1"></i>Pending Requests</p>
+      <h4 class="sb-mini-value">{{ pending_requests }}</h4>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- All Donations Table -->
+  <div class="col-lg-7">
+    <div class="sb-section-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="sb-section-card-title mb-0"><i class="bi bi-list-ul me-2"></i>All Donations</h5>
+        <form method="get" class="d-flex gap-2 align-items-center">
+          <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+            <option value="">All Statuses</option>
+            <option value="pending"   {% if request.GET.status == 'pending' %}selected{% endif %}>Pending</option>
+            <option value="matched"   {% if request.GET.status == 'matched' %}selected{% endif %}>Matched</option>
+            <option value="in_transit"{% if request.GET.status == 'in_transit' %}selected{% endif %}>In Transit</option>
+            <option value="delivered" {% if request.GET.status == 'delivered' %}selected{% endif %}>Delivered</option>
+            <option value="expired"   {% if request.GET.status == 'expired' %}selected{% endif %}>Expired</option>
+          </select>
+        </form>
+      </div>
+      {% if donations %}
+      <div class="table-responsive">
+        <table class="table sb-table">
+          <thead><tr><th>#</th><th>Food Item</th><th>Donor</th><th>Qty</th><th>Status</th><th>Expires</th></tr></thead>
+          <tbody>
+            {% for d in donations %}
+            <tr>
+              <td class="text-muted small">{{ d.pk }}</td>
+              <td><a href="{% url 'donation_detail' d.pk %}" class="fw-semibold text-success text-decoration-none">{{ d.food_name }}</a></td>
+              <td>{{ d.donor.username }}</td>
+              <td>{{ d.quantity }} kg</td>
+              <td><span class="sb-status-badge badge-{{ d.status }}">{{ d.status|capfirst }}</span></td>
+              <td class="small">{{ d.expiry_time|date:"N j, g:i a" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="sb-empty-state py-3">
+        <div class="sb-empty-icon"><i class="bi bi-inbox"></i></div>
+        <p>No donations match the selected filter.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Recent Requests + Quick Links -->
+  <div class="col-lg-5">
+    <!-- Quick Actions -->
+    <div class="sb-section-card mb-4">
+      <h5 class="sb-section-card-title"><i class="bi bi-lightning-charge-fill me-2"></i>Quick Actions</h5>
+      <div class="d-grid gap-2">
+        <a href="/admin/accounts/user/" class="btn sb-btn-green-outline text-start"><i class="bi bi-people-fill me-2"></i>Manage Users</a>
+        <a href="/admin/donations/donation/" class="btn sb-btn-green-outline text-start"><i class="bi bi-box-seam-fill me-2"></i>Manage Donations</a>
+        <a href="/admin/donations/donationrequest/" class="btn sb-btn-green-outline text-start"><i class="bi bi-hand-index-fill me-2"></i>Manage Requests</a>
+        <a href="/admin/donations/ngo/" class="btn sb-btn-green-outline text-start"><i class="bi bi-building-fill-check me-2"></i>Manage NGOs</a>
+        <a href="/admin/donations/foodcategory/" class="btn sb-btn-green-outline text-start"><i class="bi bi-tags-fill me-2"></i>Manage Categories</a>
+      </div>
+    </div>
+
+    <!-- Recent Requests -->
+    <div class="sb-section-card">
+      <h5 class="sb-section-card-title"><i class="bi bi-clock-history me-2"></i>Recent Requests</h5>
+      {% if recent_requests %}
+        {% for req in recent_requests %}
+        <div class="d-flex justify-content-between align-items-start py-2 border-bottom">
+          <div>
+            <p class="mb-0 fw-semibold small">{{ req.requester.username }}</p>
+            <p class="mb-0 text-muted" style="font-size:0.8rem;">↳ {{ req.donation.food_name }}</p>
+          </div>
+          <div class="text-end">
+            <span class="sb-status-badge badge-{{ req.status }}">{{ req.status|capfirst }}</span>
+            <p class="mb-0 text-muted" style="font-size:0.75rem;">{{ req.created_at|date:"N j" }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted small py-2">No requests yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

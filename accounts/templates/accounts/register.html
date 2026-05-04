@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - SaveBite{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-sm-9">
+    <div class="sb-auth-card">
+      <div class="text-center mb-4">
+        <div class="sb-auth-logo">🌱</div>
+        <h3 class="mb-0">Join SaveBite</h3>
+        <p class="text-muted small">Create your account to start saving food</p>
+      </div>
+      <p class="text-muted small mb-3"><span class="text-danger">*</span> indicates required fields</p>
+      <form method="post" class="sb-form">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="mb-3" id="wrapper-{{ field.name }}">
+          <label class="form-label fw-semibold" for="{{ field.id_for_label }}">
+            {{ field.label }}
+            {% if field.field.required %}
+              <span class="text-danger ms-1" title="Required">*</span>
+            {% else %}
+              <span class="text-muted small ms-1 req-marker" id="req-marker-{{ field.name }}">(optional)</span>
+            {% endif %}
+          </label>
+          {% if field.field.widget.input_type == 'password' %}
+          <div class="sb-password-wrapper">
+            {{ field }}
+            <button class="sb-password-toggle" type="button" onclick="togglePassword('{{ field.id_for_label }}')" tabindex="-1">
+              <i class="bi bi-eye-fill" id="icon-{{ field.id_for_label }}"></i>
+            </button>
+          </div>
+          {% else %}
+          {{ field }}
+          {% endif %}
+          {% if field.errors %}
+            <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+        {% endfor %}
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn sb-btn-green btn-lg"><i class="bi bi-person-plus-fill me-2"></i>Create Account</button>
+        </div>
+      </form>
+      <hr class="my-3">
+      <p class="text-center small text-muted mb-0">Already have an account? <a href="{% url 'login' %}" class="fw-semibold text-success">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePassword(fieldId) {
+  const input = document.getElementById(fieldId);
+  const icon = document.getElementById('icon-' + fieldId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.className = 'bi bi-eye-slash-fill';
+  } else {
+    input.type = 'password';
+    icon.className = 'bi bi-eye-fill';
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  const roleSelect = document.getElementById("id_role");
+  const ngoFields = ["organization_name", "registration_no", "capacity"];
+  
+  function updateFields() {
+    if (roleSelect.value === 'ngo') {
+      ngoFields.forEach(name => {
+        let el = document.getElementById("wrapper-" + name);
+        if (el) el.style.display = 'block';
+        let marker = document.getElementById("req-marker-" + name);
+        if (marker) {
+          marker.className = 'text-danger ms-1 req-marker';
+          marker.innerHTML = '*';
+          marker.title = 'Required';
+        }
+      });
+    } else {
+      ngoFields.forEach(name => {
+        let el = document.getElementById("wrapper-" + name);
+        if (el) el.style.display = 'none';
+        let marker = document.getElementById("req-marker-" + name);
+        if (marker) {
+          marker.className = 'text-muted small ms-1 req-marker';
+          marker.innerHTML = '(optional)';
+          marker.title = '';
+        }
+      });
+    }
+  }
+  
+  if (roleSelect) {
+    roleSelect.addEventListener("change", updateFields);
+    updateFields(); // initialize
+  }
+});
+</script>
+{% endblock %}

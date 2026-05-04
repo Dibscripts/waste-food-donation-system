@@ -1,0 +1,555 @@
+/* =============================================
+   SaveBite - Premium UI Stylesheet
+   ============================================= */
+
+:root {
+  --green-dark:   #1b4332;
+  --green-mid:    #2d6a4f;
+  --green-light:  #40916c;
+  --green-pale:   #d8f3dc;
+  --amber:        #f59e0b;
+  --text-main:    #1a1a2e;
+  --text-muted:   #6c757d;
+  --bg-body:      #f4f6f8;
+  --card-bg:      #ffffff;
+  --border:       #e2e8f0;
+  --radius:       12px;
+  --shadow-sm:    0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:    0 6px 24px rgba(0,0,0,0.10);
+  --shadow-lg:    0 12px 40px rgba(0,0,0,0.14);
+  --transition:   all 0.25s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===================== Navbar ===================== */
+.sb-navbar {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid)) !important;
+  padding: 0.75rem 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.20);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.sb-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff !important;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+.brand-icon { font-size: 1.3rem; }
+.sb-navlink {
+  color: rgba(255,255,255,0.88) !important;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem !important;
+  transition: var(--transition);
+}
+.sb-navlink:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,0.14);
+}
+.sb-btn-light {
+  background: #fff;
+  color: var(--green-mid) !important;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.4rem 1rem;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.sb-btn-light:hover { background: #e8f5e9; color: var(--green-dark) !important; }
+.sb-btn-outline-light {
+  border: 1.5px solid rgba(255,255,255,0.7);
+  color: #fff !important;
+  border-radius: 8px;
+  padding: 0.35rem 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.sb-btn-outline-light:hover { background: rgba(255,255,255,0.15); }
+
+/* ===================== Main ===================== */
+.sb-main { flex: 1; }
+
+/* ===================== Hero ===================== */
+.sb-hero {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-light) 60%, #52b788 100%);
+  border-radius: 20px;
+  padding: 4.5rem 2rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+.sb-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 260px; height: 260px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.sb-hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -40px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+.sb-hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.sb-hero-title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0.75rem 0;
+}
+.sb-hero-sub {
+  font-size: 1.05rem;
+  opacity: 0.88;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.sb-btn-hero-primary {
+  background: #fff;
+  color: var(--green-dark) !important;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 0.75rem 1.8rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  transition: var(--transition);
+}
+.sb-btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+.sb-btn-hero-secondary {
+  background: rgba(255,255,255,0.18);
+  color: #fff !important;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.75rem 1.8rem;
+  text-decoration: none;
+  transition: var(--transition);
+  backdrop-filter: blur(6px);
+}
+.sb-btn-hero-secondary:hover { background: rgba(255,255,255,0.28); }
+
+/* ===================== Stats Section ===================== */
+.sb-stat-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.sb-stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.sb-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  font-size: 1.5rem;
+  margin: 0 auto 1rem;
+}
+.sb-stat-num {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--green-mid);
+  line-height: 1;
+}
+.sb-stat-label {
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 0.35rem;
+}
+
+/* ===================== How It Works ===================== */
+.sb-section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+.sb-how-section { padding: 1rem 0; }
+.sb-how-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: var(--transition);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.sb-how-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.sb-how-num {
+  position: absolute;
+  top: 1rem; right: 1.25rem;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--green-pale);
+  line-height: 1;
+}
+.sb-how-icon {
+  font-size: 2rem;
+  color: var(--green-mid);
+  margin-bottom: 0.75rem;
+}
+.sb-how-card h5 { font-weight: 700; color: var(--green-dark); }
+.sb-how-card p { color: var(--text-muted); font-size: 0.92rem; margin: 0; }
+
+/* ===================== Donation Cards ===================== */
+.sb-donation-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.sb-donation-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--green-light); }
+.sb-donation-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.sb-category-chip {
+  background: var(--green-pale);
+  color: var(--green-dark);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.sb-donation-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 0.75rem;
+}
+.sb-donation-meta li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  padding: 0.2rem 0;
+}
+.sb-donation-meta li i { width: 18px; }
+
+/* ===================== Status Badges ===================== */
+.sb-status-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.22rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+}
+.badge-pending  { background: #fef9c3; color: #854d0e; }
+.badge-matched  { background: #dbeafe; color: #1e40af; }
+.badge-collected{ background: #dcfce7; color: #14532d; }
+.badge-expired  { background: #fee2e2; color: #991b1b; }
+.badge-approved { background: #dcfce7; color: #14532d; }
+.badge-rejected { background: #fee2e2; color: #991b1b; }
+
+/* ===================== Buttons ===================== */
+.btn.sb-btn-green {
+  background: var(--green-mid);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.btn.sb-btn-green:hover { background: var(--green-dark); color: #fff; transform: translateY(-1px); }
+.btn.sb-btn-green-outline {
+  border: 1.5px solid var(--green-mid);
+  color: var(--green-mid);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.btn.sb-btn-green-outline:hover { background: var(--green-mid); color: #fff; }
+
+/* ===================== Filter Bar ===================== */
+.sb-filter-bar {
+  background: var(--card-bg);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===================== Empty State ===================== */
+.sb-empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.sb-empty-icon {
+  font-size: 3rem;
+  color: #cbd5e1;
+  margin-bottom: 0.75rem;
+}
+
+/* ===================== Cards (General) ===================== */
+.sb-section-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+.sb-section-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 1rem;
+}
+.sb-detail-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.sb-detail-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+}
+.sb-detail-list li i { margin-top: 2px; flex-shrink: 0; font-size: 1rem; }
+
+/* ===================== Dashboard Mini Stats ===================== */
+.sb-mini-stat {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+}
+.sb-mini-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 0.25rem; }
+.sb-mini-value { font-size: 1.8rem; font-weight: 800; color: var(--green-dark); margin: 0; }
+
+/* ===================== Forecast Card ===================== */
+.sb-forecast-card {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-light));
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: 100%;
+  box-shadow: var(--shadow-md);
+}
+.sb-forecast-icon {
+  font-size: 2.5rem;
+  background: rgba(255,255,255,0.15);
+  width: 64px; height: 64px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.sb-forecast-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; margin-bottom: 0.25rem; }
+.sb-forecast-value { font-size: 1.6rem; font-weight: 800; margin-bottom: 0.1rem; }
+.sb-forecast-conf { font-size: 0.85rem; opacity: 0.85; margin: 0; }
+
+/* ===================== Admin Stats ===================== */
+.sb-admin-stat {
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.sb-admin-stat h3 { font-size: 2rem; font-weight: 800; margin-bottom: 0.2rem; }
+.sb-admin-stat p { margin: 0; opacity: 0.88; font-weight: 500; }
+.sb-admin-stat-icon {
+  position: absolute; top: 1rem; right: 1.25rem;
+  font-size: 2rem; opacity: 0.25;
+}
+
+/* ===================== Table ===================== */
+.sb-table { margin: 0; }
+.sb-table thead th {
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--border);
+  padding: 0.75rem 1rem;
+}
+.sb-table tbody td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+  font-size: 0.92rem;
+  border-color: #f1f5f9;
+}
+.sb-table tbody tr:hover td { background: #f8fff8; }
+
+/* ===================== Auth Cards ===================== */
+.sb-auth-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  margin: 2rem auto;
+}
+.sb-auth-logo { font-size: 3rem; margin-bottom: 0.5rem; }
+
+/* ===================== Form Cards ===================== */
+.sb-form-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+.sb-form-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.sb-form-card-icon {
+  background: var(--green-pale);
+  color: var(--green-mid);
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  font-size: 1.4rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ===================== Form Fields ===================== */
+.sb-form .form-control,
+.sb-form .form-select,
+.sb-form select,
+.sb-form input,
+.sb-form textarea {
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.92rem;
+  font-family: 'Inter', sans-serif;
+  transition: var(--transition);
+  width: 100%;
+}
+.sb-form .form-control:focus,
+.sb-form select:focus,
+.sb-form input:focus,
+.sb-form textarea:focus {
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(64,145,108,0.15);
+  outline: none;
+}
+
+/* Password Toggle Field */
+.sb-password-wrapper {
+  position: relative;
+  display: block;
+}
+.sb-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+.sb-password-toggle:focus {
+  outline: none;
+  color: var(--green-mid);
+}
+.sb-password-wrapper input {
+  padding-right: 40px !important;
+}
+
+/* ===================== Alerts ===================== */
+.sb-alert {
+  border-radius: 10px;
+  border: none;
+  font-weight: 500;
+  font-size: 0.93rem;
+}
+.sb-alert-success { background: #dcfce7; color: #14532d; }
+.sb-alert-error, .sb-alert-danger { background: #fee2e2; color: #991b1b; }
+.sb-alert-info { background: #e0f2fe; color: #075985; }
+.sb-alert-warning { background: #fef9c3; color: #713f12; }
+
+/* ===================== Request Items ===================== */
+.sb-request-item {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 1rem;
+  border: 1px solid var(--border);
+}
+
+/* ===================== Page Title ===================== */
+.sb-page-title { font-size: 1.55rem; font-weight: 800; color: var(--green-dark); }
+
+/* ===================== Footer ===================== */
+.sb-footer {
+  background: #fff;
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-top: auto;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 768px) {
+  .sb-hero { padding: 3rem 1.25rem; }
+  .sb-hero-title { font-size: 1.8rem; }
+  .sb-auth-card { margin: 1rem; padding: 1.75rem 1.25rem; }
+}
